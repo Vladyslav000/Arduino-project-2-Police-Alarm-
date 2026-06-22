@@ -1,0 +1,50 @@
+int first_out = 13;
+int last_out = 8;
+
+int a = 13;
+int c = 12;
+int d = 11;
+
+int b = 10;
+int m = 9;
+int n = 8;
+
+const int pins[] = {13, 12, 11};
+
+const int pinss[] = {10, 9, 8};
+
+void setup() {
+  for(int i = 0; i < 3; i++){
+  pinMode(pins[i], OUTPUT);
+  pinMode(pinss[i], OUTPUT);
+  }
+}
+
+void TurnAllRed(){
+  for(int i = 0; i < 3; i++){
+  digitalWrite(pins[i], HIGH);
+  }
+  delay(150);
+
+  for(int i = 0; i < 3; i++){
+  digitalWrite(pins[i], LOW);
+  }
+  delay(150);
+}
+
+void TurnAllBlue(){
+  for(int i = 0; i < 3; i++){
+  digitalWrite(pinss[i], HIGH);
+  }
+  delay(150);
+
+  for(int i = 0; i < 3; i++){
+  digitalWrite(pinss[i], LOW);
+  }
+  delay(150);
+}
+
+void loop() {
+TurnAllRed();
+TurnAllBlue();
+}
